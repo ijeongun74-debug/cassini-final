@@ -67,4 +67,23 @@ export default function CassiniWeb() {
                 >
                   <div className="flex items-center gap-6">
                     <span className="text-[#2a2ac9] font-mono text-xl italic">{(index + 1).toString().padStart(2, '0')}</span>
-                    <span className="text-xl md:text-2xl font-bold tracking-tight uppercase">{track.title
+                    <span className="text-xl md:text-2xl font-bold tracking-tight uppercase">{track.title}</span>
+                  </div>
+                  <span className="text-gray-400 font-mono">{track.duration}</span>
+                </div>
+              ))}
+            </div>
+
+            {/* Back Button */}
+            <button
+              onClick={() => setView("hero")}
+              className="mt-16 px-8 py-3 bg-[#2a2ac9] text-white rounded-full font-semibold hover:bg-[#1f1f9e] transition-colors duration-300 shadow-lg shadow-[#2a2ac9]/30"
+            >
+              Back to Home
+            </button>
+          </motion.section>
+        )}
+      </AnimatePresence>
+    </main>
+  )
+}
