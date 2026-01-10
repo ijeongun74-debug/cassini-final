@@ -28,10 +28,10 @@ export default function CassiniWeb() {
             exit={{ opacity: 0 }}
             className="relative h-screen w-full flex flex-col items-center justify-end pb-[10vh]"
             style={{
-              backgroundImage: "url('/start.jpg')",
+              backgroundImage: "url('/start_bg.jpg')",
               backgroundSize: "cover",
               backgroundPosition: "center",
-              backgroundAttachment: "fixed", // 이 줄이 배경을 고정시킵니다!
+              backgroundAttachment: "fixed",
             }}
           >
             {/* START 버튼 */}
