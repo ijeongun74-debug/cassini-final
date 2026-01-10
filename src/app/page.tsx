@@ -1,151 +1,70 @@
-"use client";
+"use client"
 
-import { useState } from "react";
-import Image from "next/image";
+import { useState } from "react" 
+import { motion, AnimatePresence } from "framer-motion"
 
-export default function Home() {
-  const [showSetlist, setShowSetlist] = useState(false);
+export default function CassiniWeb() {
+  // 화면 상태 관리: 'hero'(시작화면) 또는 'setlist'(셋리스트화면)
+  const [view, setView] = useState<"hero" | "setlist">("hero")
 
+  // 곡 목록 데이터
   const setlist = [
-    { title: "Opening Act", duration: "3:45" },
-    { title: "Midnight Blues", duration: "4:12" },
-    { title: "Electric Dreams", duration: "5:23" },
-    { title: "Neon Nights", duration: "3:58" },
-    { title: "City Lights", duration: "4:35" },
-    { title: "Encore: Final Bow", duration: "6:15" },
-  ];
+    { title: "Arrival at Saturn", duration: "04:20" },
+    { title: "Titan's Shadow", duration: "05:15" },
+    { title: "Rings of Cassini", duration: "03:45" },
+    { title: "The Grand Finale", duration: "06:10" },
+    { title: "Deep Space Echo", duration: "04:55" },
+  ]
 
   return (
-    <div className="relative min-h-[100dvh] overflow-hidden">
-      {/* Hero Section */}
-      <div
-        className={`absolute inset-0 transition-opacity duration-1000 ${
-          showSetlist ? "opacity-0 pointer-events-none" : "opacity-100"
-        }`}
-      >
-        <div className="relative h-[100dvh] w-full bg-black">
-          {/* Background Image */}
-          <Image
-            src="/start.jpg"
-            alt="Band Hero"
-            fill
-            className="object-contain object-center"
-            priority
-            quality={90}
-            sizes="100vw"
-          />
-          
-          {/* Overlay for better button visibility */}
-          <div className="absolute inset-0 bg-black/10" />
-          
-          {/* Start Button */}
-          <button
-            onClick={() => setShowSetlist(true)}
-            className="absolute bottom-6 left-1/2 -translate-x-1/2 z-10 group transition-transform duration-300 hover:scale-110 active:scale-95 w-[250px] max-w-[180px] sm:max-w-[250px]"
-            aria-label="View Setlist"
+    <main className="relative min-h-screen w-full bg-black text-white overflow-x-hidden">
+      <AnimatePresence mode="wait">
+        {view === "hero" ? (
+          /* 1. 시작 화면 (HERO SECTION) */
+          <motion.section
+            key="hero"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="relative h-screen w-full flex flex-col items-center justify-end pb-[10vh]"
+            style={{
+              backgroundImage: "url('/start.jpg')",
+              backgroundSize: "cover",
+              backgroundPosition: "center",
+              backgroundAttachment: "fixed", // 이 줄이 배경을 고정시킵니다!
+            }}
           >
-            <Image
-              src="/start-button.png"
-              alt="Start"
-              width={400}
-              height={400}
-              className="w-full h-auto drop-shadow-2xl"
-              priority
-            />
-          </button>
-        </div>
-      </div>
-
-      {/* Setlist Section */}
-      <div
-        className={`h-[100dvh] bg-black text-white transition-opacity duration-1000 overflow-y-auto ${
-          showSetlist ? "opacity-100" : "opacity-0 pointer-events-none absolute inset-0"
-        }`}
-      >
-        <div 
-          className="container mx-auto px-[clamp(1.5rem,4vw,4rem)] py-[clamp(2rem,6vh,4rem)]"
-          style={{ maxWidth: 'min(90vw, 1200px)' }}
-        >
-          {/* Header */}
-          <div 
-            className="text-center mb-[clamp(2rem,5vh,4rem)]"
-          >
-            <h1 
-              className="font-bold mb-[clamp(0.5rem,2vh,1rem)] text-[#2a2ac9]"
-              style={{ fontSize: 'clamp(2rem, 5vw + 1rem, 4rem)' }}
-            >
-              Setlist
-            </h1>
-            <p 
-              className="text-gray-400"
-              style={{ fontSize: 'clamp(0.875rem, 2vw + 0.5rem, 1.25rem)' }}
-            >
-              Tonight&apos;s Performance
-            </p>
-          </div>
-
-          {/* Setlist Items */}
-          <div 
-            className="max-w-2xl mx-auto"
-            style={{ gap: 'clamp(0.75rem, 2vh, 1.5rem)' }}
-          >
-            <div className="space-y-[clamp(0.75rem,2vh,1.5rem)]">
-              {setlist.map((song, index) => (
-                <div
-                  key={index}
-                  className="group relative bg-gray-900/50 backdrop-blur-sm rounded-lg border border-gray-800 hover:border-[#2a2ac9] transition-all duration-300 hover:bg-gray-900/70"
-                  style={{ 
-                    padding: 'clamp(1rem, 3vw, 1.5rem)',
-                  }}
-                >
-                  <div className="flex items-center justify-between gap-2 sm:gap-4">
-                    <div className="flex items-center gap-[clamp(0.5rem,2vw,1rem)] min-w-0 flex-1">
-                      <span 
-                        className="text-[#2a2ac9] font-bold shrink-0"
-                        style={{ 
-                          fontSize: 'clamp(1rem, 2.5vw + 0.5rem, 1.5rem)',
-                          minWidth: 'clamp(2.5rem, 5vw, 4rem)'
-                        }}
-                      >
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <h3 
-                        className="font-semibold text-white group-hover:text-[#2a2ac9] transition-colors duration-300 truncate"
-                        style={{ fontSize: 'clamp(1rem, 2.5vw + 0.5rem, 1.75rem)' }}
-                      >
-                        {song.title}
-                      </h3>
-                    </div>
-                    <span 
-                      className="text-gray-400 shrink-0"
-                      style={{ fontSize: 'clamp(0.75rem, 1.5vw + 0.5rem, 1rem)' }}
-                    >
-                      {song.duration}
-                    </span>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-
-          {/* Back Button */}
-          <div 
-            className="text-center"
-            style={{ marginTop: 'clamp(2rem, 5vh, 4rem)' }}
-          >
+            {/* START 버튼 */}
             <button
-              onClick={() => setShowSetlist(false)}
-              className="bg-[#2a2ac9] text-white rounded-full font-semibold hover:bg-[#1f1f9e] transition-colors duration-300 shadow-lg shadow-[#2a2ac9]/30"
-              style={{ 
-                padding: 'clamp(0.75rem, 2vw, 1rem) clamp(2rem, 5vw, 3rem)',
-                fontSize: 'clamp(0.875rem, 1.5vw + 0.5rem, 1.125rem)'
-              }}
+              onClick={() => setView("setlist")}
+              className="z-20 transition-transform active:scale-95 hover:scale-105"
             >
-              Back to Home
+              <img
+                src="/start-button.png"
+                alt="Start"
+                className="w-[250px] md:w-[300px] h-auto drop-shadow-[0_0_20px_rgba(42,42,201,0.6)]"
+              />
             </button>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
+          </motion.section>
+        ) : (
+          /* 2. 셋리스트 화면 (SETLIST VIEW) */
+          <motion.section
+            key="setlist"
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="min-h-screen w-full bg-black py-20 px-6 flex flex-col items-center"
+          >
+            <h2 className="text-[#2a2ac9] text-5xl md:text-7xl font-black mb-16 tracking-tighter italic">
+              SETLIST
+            </h2>
+
+            <div className="w-full max-w-2xl space-y-4">
+              {setlist.map((track, index) => (
+                <div 
+                  key={index}
+                  className="flex justify-between items-center border-b border-[#2a2ac9]/20 py-4 group hover:bg-[#2a2ac9]/5 px-4 transition-all"
+                >
+                  <div className="flex items-center gap-6">
+                    <span className="text-[#2a2ac9] font-mono text-xl italic">{(index + 1).toString().padStart(2, '0')}</span>
+                    <span className="text-xl md:text-2xl font-bold tracking-tight uppercase">{track.title
